@@ -2,10 +2,25 @@ const express = require('express');
 const usersRouter = require('./routes.js/users');
 const eventsRouter = require('./routes.js/events');
 const participantsRouter = require('./routes.js/participants');
+const authRouter = require('./routes.js/auth');
 
 const app = express();
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Virtual Event Management API is running',
+    endpoints: [
+      'POST /register',
+      'POST /login',
+      'GET /events',
+      'POST /events',
+      'POST /events/:id/register',
+    ],
+  });
+});
+
+app.use('/', authRouter);
 app.use('/users', usersRouter);
 app.use('/events', eventsRouter);
 app.use('/events', participantsRouter);
